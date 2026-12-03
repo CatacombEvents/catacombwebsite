@@ -30,7 +30,7 @@
   --black: #27384a;
   --cream: #f6efef;
   --paper: #e7ece4;
-  --red: #d4a0aa;
+  --red: #FF75A8;
   --red-ink: #925865;
   --orange: var(--red);
   --olive: #91a58d;
@@ -1334,6 +1334,19 @@ footer :focus-visible {
 
 const events = [
   {
+    "id": 10,
+    "title": "Valentine's Love Orchestra",
+    "date": "2027-02-14",
+    "category": "Orchestra · Valentine's Day",
+    "location": "St. Peter's Cork, 87A North Main Street, Cork",
+    "price": null,
+    "image": null,
+    "description": "A candlelit one-hour Love Orchestra concert at St. Peter's Cork. Seating from 18:05; the concert runs from 18:30 to 19:30.",
+    "artists": "Love Orchestra",
+    "featured": true,
+    "ticketUrl": "https://www.eventbrite.com/e/valentines-love-orchestra-tickets-2005909004831?aff=oddtdtcreator"
+  },
+  {
     "id": 4,
     "title": "The Good Room x MTRPLS x Distort Series x Catacombs: Perc",
     "date": "2026-12-28",
@@ -1344,7 +1357,68 @@ const events = [
     "description": "A two-room techno night headlined by Perc and Decadance. 20:00–01:00. Tickets go on sale Friday via Resident Advisor and Eventbrite.",
     "artists": "Perc · Decadance · Cerys · RiaStartha · Taurean · Tiarnola",
     "featured": true,
+    "raUrl": "https://ra.co/events/2584691",
     "instagramUrl": "https://www.instagram.com/mtrplstechno/p/Df5Cbh4DIHq/"
+  },
+  {
+    "id": 5,
+    "title": "Kino Thrift",
+    "date": "2026-05-18",
+    "category": "Thrift Market",
+    "location": "Kino, Cork, Ireland",
+    "price": null,
+    "image": null,
+    "description": "A Catacombs thrift market at Kino.",
+    "artists": "",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Marina Market Thrift",
+    "date": "2026-07-11",
+    "category": "Thrift Market",
+    "location": "Marina Market, Cork, Ireland",
+    "price": null,
+    "image": null,
+    "description": "A Catacombs thrift market at Marina Market.",
+    "artists": "",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "title": "Lee Promotions x Catacombs: DJ Competition",
+    "date": "2026-03-17",
+    "category": "DJ Competition",
+    "location": "Cork, Ireland",
+    "price": null,
+    "image": null,
+    "description": "A St Patrick's Day DJ competition with Lee Promotions and Catacombs.",
+    "artists": "",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "title": "Lee Promotions x Catacombs at Skybar",
+    "date": "2026-12-23",
+    "category": "Club Night",
+    "location": "Skybar, Cork, Ireland",
+    "price": null,
+    "image": null,
+    "description": "A Lee Promotions x Catacombs event at Skybar.",
+    "artists": "",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "title": "Halloween Shutdown",
+    "date": "2025-10-28",
+    "category": "Halloween",
+    "location": "Cork, Ireland",
+    "price": null,
+    "image": null,
+    "description": "The first Catacombs event, Halloween Shutdown.",
+    "artists": "",
+    "featured": false
   },
   {
     "id": 1,
@@ -1481,7 +1555,7 @@ function renderFeatured() {
         <p>${escapeHtml(event.description)}</p>
         <div class="event-bottom">
           <span class="event-price">${event.price == null ? "TICKETS ON SALE FRI" : `FROM €${escapeHtml(event.price)}`}</span>
-          ${safeExternalUrl(event.raUrl) ? `<a class="text-link" href="${escapeHtml(safeExternalUrl(event.raUrl))}" target="_blank" rel="noopener">View on RA ↗</a>` : safeExternalUrl(event.instagramUrl) ? `<a class="text-link" href="${escapeHtml(safeExternalUrl(event.instagramUrl))}" target="_blank" rel="noopener">View event ↗</a>` : ""}
+          ${safeExternalUrl(event.ticketUrl) ? `<a class="text-link" href="${escapeHtml(safeExternalUrl(event.ticketUrl))}" target="_blank" rel="noopener">Buy tickets ↗</a>` : safeExternalUrl(event.raUrl) ? `<a class="text-link" href="${escapeHtml(safeExternalUrl(event.raUrl))}" target="_blank" rel="noopener">Tickets on RA ↗</a>` : safeExternalUrl(event.instagramUrl) ? `<a class="text-link" href="${escapeHtml(safeExternalUrl(event.instagramUrl))}" target="_blank" rel="noopener">View event ↗</a>` : ""}
         </div>
       </div>
     </article>
@@ -1509,7 +1583,8 @@ function renderArchive(list = events) {
       </div>
       <span class="type">${escapeHtml(event.category)}</span>
       <div class="archive-source-links">
-        ${safeExternalUrl(event.raUrl) ? `<a href="${escapeHtml(safeExternalUrl(event.raUrl))}" target="_blank" rel="noopener">View on RA ↗</a>` : ""}
+      ${safeExternalUrl(event.ticketUrl) ? `<a href="${escapeHtml(safeExternalUrl(event.ticketUrl))}" target="_blank" rel="noopener">Buy tickets ↗</a>` : ""}
+      ${safeExternalUrl(event.raUrl) ? `<a href="${escapeHtml(safeExternalUrl(event.raUrl))}" target="_blank" rel="noopener">Tickets on RA ↗</a>` : ""}
         ${safeExternalUrl(event.instagramUrl) ? `<a href="${escapeHtml(safeExternalUrl(event.instagramUrl))}" target="_blank" rel="noopener">Instagram ↗</a>` : ""}
       </div>
     </div>

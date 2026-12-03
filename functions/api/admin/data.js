@@ -58,9 +58,7 @@ function validatePayload(payload) {
     }
     const raUrl = safeUrl(event.raUrl, "Resident Advisor link", { ra: true });
     const instagramUrl = safeUrl(event.instagramUrl, "Instagram link", { instagram: true });
-    if (!raUrl && !instagramUrl) {
-      throw new Error(`Event ${index + 1} needs a Resident Advisor or Instagram link.`);
-    }
+    const ticketUrl = safeUrl(event.ticketUrl, "Ticket booking link");
     const title = text(event.title, "Event title", 200);
     if (!title) throw new Error(`Event ${index + 1} needs a title.`);
     return {
@@ -73,6 +71,7 @@ function validatePayload(payload) {
       image: safeUrl(event.image, "Event image"),
       description: text(event.description || "", "Event description"),
       artists: text(event.artists || "", "Event lineup", 1000),
+      ticketUrl,
       raUrl,
       instagramUrl,
       featured: event.featured === true,

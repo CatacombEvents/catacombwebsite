@@ -10,6 +10,7 @@ create table if not exists public.events (
   image_url text,
   description text not null default '',
   artists text not null default '',
+  ticket_url text,
   ra_url text,
   instagram_url text,
   featured boolean not null default false,
@@ -19,6 +20,7 @@ create table if not exists public.events (
 );
 
 alter table public.events alter column price drop not null;
+alter table public.events add column if not exists ticket_url text;
 
 create table if not exists public.residents (
   id uuid primary key default gen_random_uuid(),
@@ -55,18 +57,80 @@ grant select, insert, update, delete on public.events, public.residents, public.
   to service_role;
 
 insert into public.events
-  (title, event_date, category, location, price, image_url, description, artists, instagram_url, featured, sort_order)
+  (title, event_date, category, location, price, image_url, description, artists, ra_url, instagram_url, featured, sort_order)
 select
   'The Good Room x MTRPLS x Distort Series x Catacombs: Perc', '2026-12-28', 'Techno',
   'Savoy, Cork, Ireland', null,
   'https://images.pexels.com/photos/5192289/pexels-photo-5192289.jpeg?auto=compress&cs=tinysrgb&w=900',
   'A two-room techno night headlined by Perc and Decadance. 20:00–01:00. Tickets go on sale Friday via Resident Advisor and Eventbrite.',
   'Perc · Decadance · Cerys · RiaStartha · Taurean · Tiarnola',
+  'https://ra.co/events/2584691',
   'https://www.instagram.com/mtrplstechno/p/Df5Cbh4DIHq/', true, 0
 where not exists (
   select 1 from public.events
   where title = 'The Good Room x MTRPLS x Distort Series x Catacombs: Perc'
     and event_date = '2026-12-28'
+);
+
+update public.events
+set ra_url = 'https://ra.co/events/2584691'
+where title = 'The Good Room x MTRPLS x Distort Series x Catacombs: Perc'
+  and event_date = '2026-12-28';
+
+insert into public.events
+  (title, event_date, category, location, price, description, artists, ticket_url, featured, sort_order)
+select
+  'Valentine''s Love Orchestra', '2027-02-14', 'Orchestra · Valentine''s Day',
+  'St. Peter''s Cork, 87A North Main Street, Cork', null,
+  'A candlelit one-hour Love Orchestra concert at St. Peter''s Cork. Seating from 18:05; the concert runs from 18:30 to 19:30.',
+  'Love Orchestra',
+  'https://www.eventbrite.com/e/valentines-love-orchestra-tickets-2005909004831?aff=oddtdtcreator',
+  true, 0
+where not exists (
+  select 1 from public.events
+  where title = 'Valentine''s Love Orchestra' and event_date = '2027-02-14'
+);
+
+insert into public.events
+  (title, event_date, category, location, price, description, sort_order)
+select 'Kino Thrift', '2026-05-18', 'Thrift Market', 'Kino, Cork, Ireland', null,
+  'A Catacombs thrift market at Kino.', 3
+where not exists (
+  select 1 from public.events where title = 'Kino Thrift' and event_date = '2026-05-18'
+);
+
+insert into public.events
+  (title, event_date, category, location, price, description, sort_order)
+select 'Marina Market Thrift', '2026-07-11', 'Thrift Market', 'Marina Market, Cork, Ireland', null,
+  'A Catacombs thrift market at Marina Market.', 4
+where not exists (
+  select 1 from public.events where title = 'Marina Market Thrift' and event_date = '2026-07-11'
+);
+
+insert into public.events
+  (title, event_date, category, location, price, description, sort_order)
+select 'Lee Promotions x Catacombs: DJ Competition', '2026-03-17', 'DJ Competition', 'Cork, Ireland', null,
+  'A St Patrick''s Day DJ competition with Lee Promotions and Catacombs.', 5
+where not exists (
+  select 1 from public.events
+  where title = 'Lee Promotions x Catacombs: DJ Competition' and event_date = '2026-03-17'
+);
+
+insert into public.events
+  (title, event_date, category, location, price, description, sort_order)
+select 'Lee Promotions x Catacombs at Skybar', '2026-12-23', 'Club Night', 'Skybar, Cork, Ireland', null,
+  'A Lee Promotions x Catacombs event at Skybar.', 6
+where not exists (
+  select 1 from public.events
+  where title = 'Lee Promotions x Catacombs at Skybar' and event_date = '2026-12-23'
+);
+
+insert into public.events
+  (title, event_date, category, location, price, description, sort_order)
+select 'Halloween Shutdown', '2025-10-28', 'Halloween', 'Cork, Ireland', null,
+  'The first Catacombs event, Halloween Shutdown.', 7
+where not exists (
+  select 1 from public.events where title = 'Halloween Shutdown' and event_date = '2025-10-28'
 );
 
 insert into public.events
@@ -135,7 +199,7 @@ begin
   loop
     insert into public.events
       (id, title, event_date, category, location, price, image_url, description, artists,
-       ra_url, instagram_url, featured, visible, sort_order)
+       ticket_url, ra_url, instagram_url, featured, visible, sort_order)
     values
       (coalesce(nullif(item.value->>'id', '')::uuid, gen_random_uuid()),
        item.value->>'title',
@@ -146,6 +210,7 @@ begin
        nullif(item.value->>'image', ''),
        coalesce(item.value->>'description', ''),
        coalesce(item.value->>'artists', ''),
+       nullif(item.value->>'ticketUrl', ''),
        nullif(item.value->>'raUrl', ''),
        nullif(item.value->>'instagramUrl', ''),
        coalesce((item.value->>'featured')::boolean, false),

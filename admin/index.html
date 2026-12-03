@@ -8,7 +8,7 @@
   <title>Catacombs Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:light;--ink:#27384a;--paper:#f6efef;--panel:#fcf8f7;--red:#d4a0aa;--red-ink:#925865;--sage:#91a58d;--line:#cbd5d4;--muted:#5d6c75}
+    :root{color-scheme:light;--ink:#27384a;--paper:#f6efef;--panel:#fcf8f7;--red:#FF75A8;--red-ink:#925865;--sage:#91a58d;--line:#cbd5d4;--muted:#5d6c75}
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font:15px "DM Sans",sans-serif}
     button,input,textarea,select{font:inherit}
@@ -124,6 +124,7 @@
             <div class="field"><label for="eventImage">Event image URL</label><input id="eventImage" type="url" placeholder="https://..."></div>
             <div class="field"><label for="eventImageFile">Or upload an image (JPG, PNG, WebP, AVIF; max 5 MB)</label><input id="eventImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
             <div class="field"><label for="eventArtists">Line-up</label><input id="eventArtists" maxlength="1000"></div>
+            <div class="field"><label for="eventTicketUrl">Ticket booking URL</label><input id="eventTicketUrl" type="url" placeholder="https://..."></div>
             <div class="field"><label for="eventRaUrl">Resident Advisor event link</label><input id="eventRaUrl" type="url" placeholder="https://ra.co/events/..."></div>
             <div class="field"><label for="eventInstagramUrl">Instagram event link</label><input id="eventInstagramUrl" type="url" placeholder="https://www.instagram.com/..."></div>
           </div>
@@ -317,6 +318,7 @@
       $("eventPrice").value = event.price ?? "";
       $("eventImage").value = event.image || "";
       $("eventArtists").value = event.artists || "";
+      $("eventTicketUrl").value = event.ticketUrl || "";
       $("eventRaUrl").value = event.raUrl || "";
       $("eventInstagramUrl").value = event.instagramUrl || "";
       $("eventDescription").value = event.description || "";
@@ -401,6 +403,7 @@
         price: $("eventPrice").value === "" ? null : Number($("eventPrice").value),
         image: $("eventImage").value.trim(),
         artists: $("eventArtists").value.trim(),
+        ticketUrl: $("eventTicketUrl").value.trim(),
         raUrl: $("eventRaUrl").value.trim(),
         instagramUrl: $("eventInstagramUrl").value.trim(),
         description: $("eventDescription").value.trim(),

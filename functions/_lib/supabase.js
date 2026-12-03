@@ -40,6 +40,7 @@ export function eventFromRow(row) {
     image: row.image_url,
     description: row.description,
     artists: row.artists,
+    ticketUrl: row.ticket_url,
     raUrl: row.ra_url,
     instagramUrl: row.instagram_url,
     featured: row.featured,
